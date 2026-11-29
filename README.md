@@ -1,12 +1,12 @@
 # Vedette
 
-**AI opportunity assessment where every claim traces to source text, and no dollar figure is ever written by a language model.**
+**AI opportunity assessment where every claim traces to source text, and a language model never writes the savings, rates or returns. Code computes them.**
 
 🔗 **[Live demo →](https://vedette-lilac.vercel.app/opportunities)** · no login, no setup
 
 A *vedette* is a mounted sentry posted forward of an army's lines — the furthest-deployed set of eyes, whose job is to see what the force behind cannot and report back what's true. The product does the same for an organisation.
 
-Built by a working AI consultant to run real client engagements. **v1.0 "Kestrel."**
+An independent build, run end to end on a fictional company. **v1.0 "Kestrel."**
 
 ---
 
@@ -19,7 +19,7 @@ Vedette answers both, and enforces the answers in code:
 | | |
 |---|---|
 | **Every score opens to its source text.** | Click a score → read the rationale → click a source chip → read the exact sentence it came from. A claim that cites nothing must declare itself an assumption, or the model's output fails schema validation and is retried. |
-| **The model cannot state a dollar amount.** | Its output schema has no currency field for any benefit. It proposes hours, headcount, and durations; [`src/lib/roi/model.ts`](src/lib/roi/model.ts) computes the money, deterministically, pinned by 21 tests. |
+| **The model cannot state a savings or return figure.** | Its output schema has no currency field for any benefit. It proposes hours, headcount, durations, and estimated implementation and running costs; [`src/lib/roi/model.ts`](src/lib/roi/model.ts) computes the money, deterministically, pinned by its own test suite (`tests/roi.test.ts`). |
 | **Assumptions are never dressed as facts.** | Anything inferred rather than found is flagged amber and stays editable. Change one and every figure recalculates instantly. |
 | **It declines to flatter.** | Three of the seven opportunities in the demo never pay back inside 36 months. That output is committed unedited. |
 
@@ -29,7 +29,7 @@ Vedette answers both, and enforces the answers in code:
 
 > **Meridian is fictional.** A ~400-person commercial facilities-maintenance company, invented for this demo and internally consistent across every document. It is **not** a real customer, and none of its documents, people, or figures describe one.
 
-It was built to look like an engagement an FDE actually walks into, not a clean dataset:
+It was built to look like a real engagement, not a clean dataset:
 
 - **ServiceTitan adopted but only partly configured**, NetSuite for finance, and a decade of process living in shared-drive spreadsheets.
 - **Two regions acquired in 2024** still running a prior scheduling tool.
@@ -83,7 +83,7 @@ This is the design decision the product is built around.
 | Proposes candidate opportunities | Performs every financial calculation |
 | Proposes ROI *inputs* — hours, headcount, automation share, adoption, ramp | Recalculates instantly when any input changes |
 | Scores 8 dimensions against evidence, with rationale and confidence | Computes the weighted composite and the ranking |
-| Declares what it could not determine | **Never accepts a model-authored dollar figure** |
+| Declares what it could not determine | **Never accepts a model-authored savings or return figure** |
 
 Two mechanisms enforce it rather than merely describing it:
 
@@ -104,7 +104,7 @@ Because this runs at the `generateObject` boundary, a violation is a **model ret
 
 ### Why deterministic, and not "just ask the model for the number"
 
-A number an executive will be held to has to be reproducible, auditable, and arguable. A model-generated figure is none of those: it can't be re-derived, its sensitivity to any single assumption is invisible, and a client who disputes it has nothing to push against. A pure function has all three — the demo lets you drop adoption from 85% to 40% and watch the case change, which is the conversation an FDE is actually there to have.
+A number an executive will be held to has to be reproducible, auditable, and arguable. A model-generated figure is none of those: it can't be re-derived, its sensitivity to any single assumption is invisible, and a client who disputes it has nothing to push against. A pure function has all three — the demo lets you drop adoption from 85% to 40% and watch the case change, which is the conversation an assessment is actually there to start.
 
 ### Why assumptions are explicit
 

@@ -31,7 +31,8 @@ export default function LandingPage() {
           Vedette is deployed forward into an organization&rsquo;s documents,
           workflows, and people. It scores AI opportunities against evidence you
           can click through to the source text, and models ROI in deterministic
-          code — the model proposes hours and headcount, never dollars.
+          code. The model proposes the inputs, like hours, headcount and estimated
+          costs. It never writes the savings, rates or returns.
         </p>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           The demo runs a fictional engagement end to end: seven opportunities

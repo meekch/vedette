@@ -20,7 +20,7 @@ The objective is to solve one of the biggest enterprise AI adoption problems:
 
 Vedette becomes an intelligence layer that helps organizations discover, prioritize, plan, and execute AI transformation initiatives.
 
-The final product should create a "wow" executive experience. A CEO, CIO, CTO, or business leader should immediately understand the value. A hiring manager for a Forward Deployed Engineer role should see evidence of enterprise discovery, AI strategy, architecture, implementation planning, and customer impact.
+The final product should create a "wow" executive experience. A CEO, CIO, CTO, or business leader should immediately understand the value. It should show the full path: enterprise discovery, AI strategy, architecture, implementation planning, and customer impact.
 
 ## Product Vision
 

@@ -6,7 +6,7 @@ export default function DiscoveryPage() {
     <>
       <PageHeader
         title="Discovery"
-        description="Adaptive interviews and the FDE interview tracker"
+        description="Adaptive interviews and the interview tracker"
       />
       <ComingSoon phase={3} title="Discovery Workspace + Interview Tracker">
         <p>
